@@ -1,3 +1,2 @@
-# DnB
+# Drum & BAss Visual Lab (DNB VL) v.2.4
 A single-file drum and bass visualiser
-V2.4: https://interstellar-hitchhiker.github.io/DnB/
