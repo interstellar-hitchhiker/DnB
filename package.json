@@ -1,0 +1,20 @@
+{
+  "name": "dnb-visualiser-lab",
+  "version": "1.1.0",
+  "private": true,
+  "description": "A vanilla JS canvas PWA drum and bass visualiser.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "serve": "python3 -m http.server 8080",
+    "check:js": "node --check assets/js/app.js && node --check assets/js/pwa-register.js && node --check service-worker.js"
+  },
+  "keywords": [
+    "canvas",
+    "visualiser",
+    "visualizer",
+    "pwa",
+    "drum-and-bass",
+    "audio"
+  ],
+  "license": "MIT"
+}

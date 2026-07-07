@@ -1,0 +1,14 @@
+{
+  "streams": [
+    {
+      "name": "Bassdrive",
+      "url": "https://bassdrive.radioca.st/;stream.mp3",
+      "notes": "Remote stream playback may work while analyser access falls back because of browser/CORS restrictions."
+    },
+    {
+      "name": "Custom stream",
+      "url": "https://example.com/stream.mp3",
+      "notes": "Replace with a CORS-compatible stream for live frequency analysis."
+    }
+  ]
+}

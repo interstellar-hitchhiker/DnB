@@ -1,0 +1,25 @@
+{
+  "palettes": {
+    "Neuro Ice": [
+      "#050813",
+      "#00d9ff",
+      "#3d74ff",
+      "#d7f8ff",
+      "#ffffff"
+    ],
+    "Jungle Amber": [
+      "#050806",
+      "#1dff73",
+      "#ffb020",
+      "#ff5d2e",
+      "#fff2aa"
+    ],
+    "Liquid Violet": [
+      "#070510",
+      "#8b5cff",
+      "#00c8ff",
+      "#ff70d7",
+      "#f0eaff"
+    ]
+  }
+}

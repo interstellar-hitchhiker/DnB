@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DNB Visualiser Lab icon">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#102d3a"/>
+      <stop offset="0.55" stop-color="#07080d"/>
+      <stop offset="1" stop-color="#020308"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#g)"/>
+  <circle cx="256" cy="256" r="148" fill="none" stroke="#6ee7ff" stroke-width="18" opacity="0.95" filter="url(#glow)"/>
+  <path d="M116 282 C170 182 218 354 260 256 S342 152 396 264" fill="none" stroke="#b7ff6e" stroke-width="16" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M128 338 L384 338" stroke="#ffffff" stroke-opacity="0.8" stroke-width="10" stroke-linecap="round"/>
+  <text x="256" y="236" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="88" font-weight="800" fill="#eef4ff" letter-spacing="-8">DNB</text>
+</svg>

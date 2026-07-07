@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DNB Visualiser Lab v2.4</title>
+  <meta name="description" content="A canvas-based drum and bass visualiser PWA with audio-reactive and fallback BPM pulse modes." />
+  <meta name="theme-color" content="#07080d" />
+  <meta name="application-name" content="DNB Visualiser Lab" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main id="deck" aria-label="DNB Visualiser Lab deck">
+    <div class="deck-inner">
+      <section class="hero">
+        <div class="title-panel">
+          <div>
+            <h1>DNB Visualiser Lab</h1>
+            <p class="subtitle">A single-file drum and bass visualiser: stream Bassdrive, use a custom radio URL, or load a local audio file. Pick a visual, launch the stage, then shape it live with smoother performance controls.</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill">one HTML file</span>
+            <span class="pill">canvas visuals</span>
+            <span class="pill">audio-reactive when available</span>
+            <span class="pill">174 BPM fallback pulse</span>
+            <span class="pill">fullscreen stage</span>
+          </div>
+        </div>
+
+        <aside class="audio-panel" aria-label="Audio source controls">
+          <p class="panel-title">Audio source</p>
+          <div class="row">
+            <button id="playBtn" class="primary">Play</button>
+            <button id="stopBtn" class="ghost">Stop</button>
+          </div>
+          <div class="field">
+            <label for="sourceSelect">Source</label>
+            <select id="sourceSelect">
+              <option value="bassdrive">Bassdrive stream</option>
+              <option value="custom">Custom stream URL</option>
+              <option value="local">Local audio file</option>
+            </select>
+          </div>
+          <div class="field" id="customUrlWrap" style="display:none">
+            <label for="customUrl">Custom stream URL</label>
+            <input id="customUrl" type="text" value="https://bassdrive.radioca.st/;stream.mp3" spellcheck="false" />
+          </div>
+          <div class="field" id="fileWrap" style="display:none">
+            <label for="fileInput">Local MP3/WAV/OGG file</label>
+            <input id="fileInput" type="file" accept="audio/*" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="volume">Volume <span id="volumeVal">70</span>%</label>
+              <input id="volume" type="range" min="0" max="100" value="70" />
+            </div>
+            <div class="field">
+              <label for="bpm">Fallback BPM</label>
+              <input id="bpm" type="number" min="80" max="220" value="174" />
+            </div>
+          </div>
+          <div class="audio-status" id="audioStatus">
+            Audio idle. Remote streams may play normally but block full frequency analysis; local files usually give the strongest reaction.
+            <div class="meter"><span id="meterBar"></span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="controls-strip" aria-label="Global visual controls" id="deckControls"></section>
+
+      <section class="visual-grid" id="visualGrid" aria-label="Visual selector"></section>
+      <p class="notice">Controls are intentionally limited: each one should visibly change the visual. Launch a mode, then shape the palette, intensity, motion, bass punch, trails, glow, complexity and morph live.</p>
+    </div>
+  </main>
+
+  <section id="stage" aria-label="Visual stage">
+    <canvas id="visualCanvas"></canvas>
+
+    <div class="stage-ui topbar" id="topbar">
+      <div class="stage-title">
+        <strong id="stageName">Visual</strong>
+        <span id="stageDesc">Description</span>
+      </div>
+      <div class="stage-buttons" id="stageButtons">
+        <button id="backBtn" class="small danger">Back</button>
+        <button id="prevBtn" class="small ghost">Prev</button>
+        <button id="nextBtn" class="small ghost">Next</button>
+        <button id="randomBtn" class="small ghost">Random</button>
+        <button id="fullscreenBtn" class="small primary">Fullscreen</button>
+        <button id="hideBtn" class="small ghost">Hide UI</button>
+      </div>
+    </div>
+
+    <aside class="stage-ui stage-panel" id="stagePanel" aria-label="Stage controls">
+      <div class="select-line">
+        <div class="field">
+          <label for="palette">Palette</label>
+          <select id="palette"></select>
+        </div>
+      </div>
+      <div id="stageControls"></div>
+      <div class="row">
+        <button id="autoControlsBtn" class="small primary">Auto animate look</button>
+        <button id="autoShowBtn" class="small primary">Auto cycle visuals</button>
+        <button id="randomiseLookBtn" class="small ghost">Randomise look</button>
+        <button id="resetLookBtn" class="small ghost">Reset controls</button>
+        <button id="smoothModeBtn" class="small primary">Smooth mode: On</button>
+      </div>
+    </aside>
+
+    <div class="stage-ui stage-help" id="stageHelp">
+      <span class="kbd">Space</span> play/pause · <span class="kbd">Esc</span> back · <span class="kbd">F</span> fullscreen · <span class="kbd">N</span> next · <span class="kbd">R</span> random · <span class="kbd">H</span> clean view · <span class="kbd">A</span> auto look · <span class="kbd">V</span> cycle visuals · <span class="kbd">P</span> smooth mode · <span class="kbd">1–8</span> launch visual.
+    </div>
+    <div class="toast" id="toast">Saved</div>
+  </section>
+
+  <audio id="audio" crossorigin="anonymous" preload="none"></audio>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/pwa-register.js" defer></script>
+</body>
+</html>
